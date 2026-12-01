@@ -6,6 +6,31 @@ someone deciding whether to upgrade rather than as a commit list. A unit test
 fails if the current version has no section here, and headings inside a version
 use `###` - a `##` would start a new version section.
 
+## 0.3.2
+
+### Package entry points (#124, thanks @Fil)
+
+`main` pointed at the UMD bundle (`dist/navio.min.js`) in a package declared
+`"type": "module"`, and a `browser` field pointed at the same file. Two things
+broke:
+
+- **Node.** `import navio from "navio"` failed: Node read the UMD file as an ES
+  module. `main` is now `dist/navio.esm.js`, and both `import` and (on Node
+  versions with `require(esm)`) `require` resolve to the widget.
+- **esm.sh.** `https://esm.sh/navio` followed `browser` to the UMD bundle and
+  failed with `Z is not a constructor`. The `browser` field is removed.
+
+Bundlers that read `browser` before `module` (webpack's default for web
+targets) now get the ES module instead of the UMD bundle. The default export is
+the same function. Script-tag users are unaffected: `unpkg` and `jsdelivr`
+still point at `dist/navio.min.js`.
+
+### Internal
+
+`src/navio.js` keeps being split into modules (`geometry.js`,
+`render/canvas.js`, `rows.js`, `chrome/`). The public API has not changed, and
+the whole unit and end-to-end suite passes against the new layout.
+
 ## 0.3.1
 
 Everything below is new since 0.3.0, which shipped only the `height`/header-band
