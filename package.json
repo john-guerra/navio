@@ -1,6 +1,6 @@
 {
   "name": "navio",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "A visualization widget for summarizing and exploring data",
   "type": "module",
   "files": [
@@ -65,7 +65,7 @@
     "Data exploration"
   ],
   "author": {
-    "name": "John Alexis Guerra G\u00f3mez",
+    "name": "John Alexis Guerra Gómez",
     "url": "https://johnguerra.co"
   },
   "license": "MIT",
